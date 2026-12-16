@@ -14,17 +14,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import com.carpentersblocks.item.ItemBlockCarpentersSlope;
 import com.carpentersblocks.network.SlopeSelectPayload;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.carpentersblocks.entity.EntityCarpentersTile;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * The client side: block models and tints. Nothing outside this package refers to client classes, so the dedicated
@@ -34,10 +37,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public final class CarpentersBlocksClient {
 
     public CarpentersBlocksClient(IEventBus modBus) {
-        modBus.addListener(CarpentersBlocksClient::registerBlockStateModels);
+        modBus.addListener(CarpentersBlocksClient::registerClient);
         modBus.addListener(CarpentersBlocksClient::registerTints);
-        modBus.addListener(CarpentersBlocksClient::registerItemModels);
-        modBus.addListener(CarpentersBlocksClient::registerEntityRenderers);
         NeoForge.EVENT_BUS.addListener(CarpentersBlocksClient::onMouseScroll);
     }
 
@@ -55,18 +56,18 @@ public final class CarpentersBlocksClient {
         event.setCanceled(true);
     }
 
-    private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        if (CbEntities.CARPENTERS_TILE != null) {
-            event.registerEntityRenderer(CbEntities.CARPENTERS_TILE.get(), CarpentersTileRenderer::new);
-        }
-    }
-
-    private static void registerItemModels(RegisterItemModelsEvent event) {
-        event.register(CoverableItemModel.TYPE, CoverableItemModel.Unbaked.CODEC);
-    }
-
-    private static void registerBlockStateModels(RegisterBlockStateModels event) {
-        event.registerModel(CoverableModel.TYPE, CoverableModel.Unbaked.CODEC);
+    /**
+     * Model types and entity renderers are client registries on 26.4, filled in a {@link RegisterEvent}.
+     */
+    private static void registerClient(RegisterEvent event) {
+        event.register(ClientRegistries.ENTITY_RENDERER, helper -> {
+            if (CbEntities.CARPENTERS_TILE != null) {
+                helper.register(BuiltInRegistries.ENTITY_TYPE.getKey(CbEntities.CARPENTERS_TILE.get()),
+                    (EntityRendererProvider<EntityCarpentersTile>) CarpentersTileRenderer::new);
+            }
+        });
+        event.register(ClientRegistries.ITEM_MODEL_TYPE, helper -> helper.register(CoverableItemModel.TYPE, CoverableItemModel.Unbaked.CODEC));
+        event.register(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE, helper -> helper.register(CoverableModel.TYPE, CoverableModel.Unbaked.CODEC));
     }
 
     private static void registerTints(RegisterColorHandlersEvent.BlockTintSources event) {

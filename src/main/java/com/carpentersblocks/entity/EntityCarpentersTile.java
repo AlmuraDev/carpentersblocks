@@ -1,6 +1,7 @@
 package com.carpentersblocks.entity;
 
 import java.util.Locale;
+import java.util.Optional;
 
 import javax.annotation.Nullable;
 
@@ -15,6 +16,7 @@ import com.carpentersblocks.util.protection.PlayerPermissions;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -119,7 +121,7 @@ public class EntityCarpentersTile extends Entity implements IProtected {
      */
     public int getColor() {
         DyeColor color = DyeColor.byName(getDye(), DyeColor.WHITE);
-        return color.getFireworkColor() & 0xFFFFFF;
+        return DyeHandler.getFireworkColor(color);
     }
 
     public String getDesign() {
@@ -238,8 +240,8 @@ public class EntityCarpentersTile extends Entity implements IProtected {
     // Interaction
     ////////////
 
-    private void playTileSound(SoundEvent sound) {
-        level().playSound(null, getX() + 0.5D, getY() + 0.5D, getZ() + 0.5D, sound, SoundSource.BLOCKS, 1.0F, 0.8F);
+    private void playTileSound(Optional<Holder<SoundEvent>> sound) {
+        sound.ifPresent(holder -> level().playSound(null, getX() + 0.5D, getY() + 0.5D, getZ() + 0.5D, holder, SoundSource.BLOCKS, 1.0F, 0.8F));
     }
 
     /**
@@ -265,12 +267,12 @@ public class EntityCarpentersTile extends Entity implements IProtected {
             } else {
                 setDesign(DesignHandler.getPrev(DesignType.TILE, getDesign()));
             }
-            playTileSound(SoundEvents.STONE_PLACE);
+            playTileSound(SoundEvents.STONE.placeSound());
         } else {
             String color = DyeHandler.getDyeColor(itemStack).getSerializedName();
             if (!color.equals(getDye())) {
                 setDye(color);
-                playTileSound(SoundEvents.SAND_PLACE);
+                playTileSound(SoundEvents.SAND.placeSound());
             }
         }
         return InteractionResult.SUCCESS_SERVER;
@@ -294,12 +296,12 @@ public class EntityCarpentersTile extends Entity implements IProtected {
             } else {
                 setDesign(DesignHandler.getNext(DesignType.TILE, getDesign()));
             }
-            playTileSound(SoundEvents.STONE_HIT);
+            playTileSound(SoundEvents.STONE.hitSound());
             return true;
         }
         if (player.isCreative()) {
             discard();
-            playTileSound(SoundEvents.STONE_BREAK);
+            playTileSound(SoundEvents.STONE.breakSound());
             return true;
         }
         return false;

@@ -1,5 +1,6 @@
 package com.carpentersblocks.block;
 
+import java.util.Optional;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -31,6 +32,8 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -46,7 +49,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
@@ -527,8 +530,7 @@ public interface ICoverableBlock extends EntityBlock {
     private static void playAttributeSound(Level level, BlockPos pos, ItemStack itemStack) {
         BlockState blockState = BlockUtil.getBlockState(itemStack);
         if (blockState != null) {
-            SoundType soundType = blockState.getSoundType();
-            level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+            BlockUtil.playPlaceSound(level, pos, blockState.getSounds(level, pos, null));
         }
     }
 
@@ -689,15 +691,15 @@ public interface ICoverableBlock extends EntityBlock {
     }
 
     /**
-     * Block.getSoundType: sounds like the cover.
+     * Block.getSounds: sounds like the cover.
      *
-     * @return the sound, or null to use the block's own
+     * @param own the block's own sounds, used when it has no cover
      */
-    @Nullable
-    default SoundType coverableGetSoundType(LevelReader level, BlockPos pos) {
+    default Optional<ResourceKey<BlockSoundSet>> coverableGetSounds(LevelReader level, BlockPos pos, @Nullable Entity entity,
+                                                                    Optional<ResourceKey<BlockSoundSet>> own) {
         CbBlockEntity blockEntity = getBlockEntity(level, pos);
         BlockState cover = blockEntity != null ? CoverableSupport.getCover(blockEntity, EnumAttributeLocation.HOST) : null;
-        return cover != null ? cover.getSoundType() : null;
+        return cover != null ? cover.getSoundsKey(level, pos, entity) : own;
     }
 
     /**

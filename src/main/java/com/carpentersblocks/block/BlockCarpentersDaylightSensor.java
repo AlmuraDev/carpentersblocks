@@ -166,7 +166,7 @@ public class BlockCarpentersDaylightSensor extends BlockSidedShaped {
             return;
         }
         int data = blockEntity.getCbMetadata();
-        int light = Mth.clamp(computeLight(level, pos, data), 0, 15);
+        int light = Math.clamp(computeLight(level, pos, data), 0, 15);
         if (light != getLight(data)) {
             data = (data & ~LIGHT_MASK) | light;
             blockEntity.setCbMetadata(data);
@@ -202,7 +202,7 @@ public class BlockCarpentersDaylightSensor extends BlockSidedShaped {
     private static int celestialLight(int skyLight, float angle) {
         float pi2 = (float) (Math.PI * 2);
         angle += angle < (float) Math.PI ? (0.0F - angle) * 0.2F : (pi2 - angle) * 0.2F;
-        return Mth.clamp(Math.round(skyLight * Mth.cos(angle)), 0, 15);
+        return Math.clamp(Math.round(skyLight * Mth.cos(angle)), 0, 15);
     }
 
     /**

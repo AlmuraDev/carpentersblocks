@@ -1,5 +1,7 @@
 package com.carpentersblocks.block;
 
+import java.util.Optional;
+
 import javax.annotation.Nullable;
 
 import com.carpentersblocks.blockentity.CbBlockEntity;
@@ -7,6 +9,7 @@ import com.carpentersblocks.util.attribute.AttributeHelper;
 import com.carpentersblocks.util.attribute.EnumAttributeLocation;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.LevelAccessor;
@@ -32,7 +35,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.Orientation;
@@ -92,7 +95,7 @@ public abstract class BlockCoverable extends Block implements ICoverableBlock, S
     @Override
     protected FluidState getFluidState(BlockState blockState) {
         return blockState.hasProperty(WATERLOGGED) && blockState.getValue(WATERLOGGED)
-            ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+            ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     @Override
@@ -107,8 +110,8 @@ public abstract class BlockCoverable extends Block implements ICoverableBlock, S
     // Full blocks hold no water: buckets pass by
 
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState blockState, Fluid fluid) {
-        return blockState.hasProperty(WATERLOGGED) && SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, blockState, fluid);
+    public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState blockState, FluidState fluidState) {
+        return blockState.hasProperty(WATERLOGGED) && SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, blockState, fluidState);
     }
 
     @Override
@@ -234,9 +237,8 @@ public abstract class BlockCoverable extends Block implements ICoverableBlock, S
     }
 
     @Override
-    public SoundType getSoundType(BlockState blockState, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        SoundType soundType = coverableGetSoundType(level, pos);
-        return soundType != null ? soundType : super.getSoundType(blockState, level, pos, entity);
+    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState blockState, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+        return coverableGetSounds(level, pos, entity, super.getSounds(blockState, level, pos, entity));
     }
 
     @Override

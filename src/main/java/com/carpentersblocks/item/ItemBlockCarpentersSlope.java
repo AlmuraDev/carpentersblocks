@@ -34,7 +34,7 @@ public class ItemBlockCarpentersSlope extends BlockItem {
      * Gets which slope a stack places, 0 to 4.
      */
     public static int getSlopeIndex(ItemStack itemStack) {
-        return Mth.clamp(itemStack.getOrDefault(CbDataComponents.SLOPE_TYPE.get(), 0), 0, SLOPE_TYPES.length - 1);
+        return Math.clamp(itemStack.getOrDefault(CbDataComponents.SLOPE_TYPE.get(), 0), 0, SLOPE_TYPES.length - 1);
     }
 
     public static SlopeData.Type getSlopeType(ItemStack itemStack) {

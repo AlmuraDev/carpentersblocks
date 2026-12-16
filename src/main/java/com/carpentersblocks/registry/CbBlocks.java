@@ -27,7 +27,7 @@ import com.carpentersblocks.block.BlockCarpentersLever;
 import com.carpentersblocks.block.BlockCarpentersTorch;
 import com.carpentersblocks.block.BlockCoverable;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -53,7 +53,7 @@ public final class CbBlocks {
     public static final DeferredBlock<BlockCarpentersGate> CARPENTERS_GATE = CbConfig.ENABLE_GATE.get()
         ? register("carpenters_gate", BlockCarpentersGate::new, 0.2F, CbBlocks::shaped) : null;
     public static final DeferredBlock<BlockCarpentersLadder> CARPENTERS_LADDER = CbConfig.ENABLE_LADDER.get()
-        ? register("carpenters_ladder", BlockCarpentersLadder::new, 0.2F, properties -> shaped(properties).sound(SoundType.LADDER)) : null;
+        ? register("carpenters_ladder", BlockCarpentersLadder::new, 0.2F, properties -> shaped(properties).sound(BlockSoundSets.LADDER)) : null;
     // 1.12.2 made these of the circuits material: pistons break them
     public static final DeferredBlock<BlockCarpentersButton> CARPENTERS_BUTTON = CbConfig.ENABLE_BUTTON.get()
         ? register("carpenters_button", BlockCarpentersButton::new, 0.2F, CbBlocks::attached) : null;
@@ -114,7 +114,7 @@ public final class CbBlocks {
             .mapColor(MapColor.WOOD)
             .instrument(NoteBlockInstrument.BASS)
             .strength(hardness)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .ignitedByLava()
             .dynamicShape();
     }

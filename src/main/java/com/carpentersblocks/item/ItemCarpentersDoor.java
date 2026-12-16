@@ -5,6 +5,8 @@ import com.carpentersblocks.blockentity.CbBlockEntity;
 import com.carpentersblocks.block.BlockCarpentersDoor;
 import com.carpentersblocks.registry.CbBlocks;
 
+import com.carpentersblocks.util.block.BlockUtil;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -15,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -73,8 +74,7 @@ public class ItemCarpentersDoor extends Item {
         level.updateNeighborsAt(bottomPos, door);
         level.updateNeighborsAt(topPos, door);
 
-        SoundType soundType = doorState.getSoundType(level, bottomPos, player);
-        level.playSound(null, bottomPos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+        BlockUtil.playPlaceSound(level, bottomPos, doorState.getSounds(level, bottomPos, player));
         itemStack.consume(1, player);
         return InteractionResult.SUCCESS_SERVER;
     }

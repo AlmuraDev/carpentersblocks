@@ -52,7 +52,7 @@ public class ItemCarpentersTile extends Item {
             copyFromNeighbor(level, tile, tilePos, side);
         }
         level.addFreshEntity(tile);
-        level.playSound(null, tilePos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+        SoundEvents.STONE.placeSound().ifPresent(sound -> level.playSound(null, tilePos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.8F));
         itemStack.consume(1, player);
         return InteractionResult.SUCCESS_SERVER;
     }

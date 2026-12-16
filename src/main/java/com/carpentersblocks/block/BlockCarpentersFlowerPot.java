@@ -222,10 +222,10 @@ public class BlockCarpentersFlowerPot extends BlockCoverable implements IShapedB
             level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 15);
         } else if (helper.hasAttribute(EnumAttributeLocation.HOST, EnumAttributeType.SOIL)) {
             blockEntity.addAttribute(EnumAttributeLocation.HOST, EnumAttributeType.PLANT, itemStack);
-            level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+            SoundEvents.GRASS.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.8F));
         } else {
             blockEntity.addAttribute(EnumAttributeLocation.HOST, EnumAttributeType.SOIL, itemStack);
-            level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+            SoundEvents.GRAVEL.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.8F));
         }
         actionResult.setAltered().decInventory().setNoSound();
     }

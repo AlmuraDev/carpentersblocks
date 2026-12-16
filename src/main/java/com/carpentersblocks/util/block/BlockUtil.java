@@ -14,14 +14,17 @@ import com.carpentersblocks.util.handler.OverlayHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
 
@@ -100,6 +103,14 @@ public final class BlockUtil {
      */
     public static boolean isOverlay(ItemStack itemStack) {
         return OverlayHandler.isOverlay(itemStack);
+    }
+
+    /**
+     * Plays a sound set's place sound the way placing a block does.
+     */
+    public static void playPlaceSound(Level level, BlockPos pos, BlockSoundSet sounds) {
+        sounds.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS,
+            (sounds.volume() + 1.0F) / 2.0F, sounds.pitch() * 0.8F));
     }
 
 }

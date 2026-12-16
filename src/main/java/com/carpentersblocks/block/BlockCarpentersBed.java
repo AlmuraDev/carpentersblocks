@@ -1,5 +1,6 @@
 package com.carpentersblocks.block;
 
+import java.util.Optional;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -18,6 +19,7 @@ import com.carpentersblocks.util.handler.DesignHandler.DesignType;
 import com.carpentersblocks.util.handler.DyeHandler;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.TriState;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -37,7 +39,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -375,9 +377,8 @@ public class BlockCarpentersBed extends AbstractBedBlock implements ICoverableBl
     }
 
     @Override
-    public SoundType getSoundType(BlockState blockState, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        SoundType soundType = coverableGetSoundType(level, pos);
-        return soundType != null ? soundType : super.getSoundType(blockState, level, pos, entity);
+    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState blockState, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+        return coverableGetSounds(level, pos, entity, super.getSounds(blockState, level, pos, entity));
     }
 
     @Override

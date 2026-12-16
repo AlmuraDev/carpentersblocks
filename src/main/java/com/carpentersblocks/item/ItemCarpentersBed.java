@@ -2,6 +2,8 @@ package com.carpentersblocks.item;
 
 import com.carpentersblocks.registry.CbBlocks;
 
+import com.carpentersblocks.util.block.BlockUtil;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -13,7 +15,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 
@@ -58,8 +59,7 @@ public class ItemCarpentersBed extends Item {
         level.updateNeighborsAt(footPos, bed);
         level.updateNeighborsAt(headPos, bed);
 
-        SoundType soundType = footState.getSoundType(level, footPos, player);
-        level.playSound(null, footPos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+        BlockUtil.playPlaceSound(level, footPos, footState.getSounds(level, footPos, player));
         itemStack.consume(1, player);
         return InteractionResult.SUCCESS_SERVER;
     }

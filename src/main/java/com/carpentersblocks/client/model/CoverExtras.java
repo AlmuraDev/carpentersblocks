@@ -58,7 +58,7 @@ public final class CoverExtras {
         if (!(railState.getBlock() instanceof BaseRailBlock rail)) {
             return List.of();
         }
-        Direction rising = getRising(rail.getRailDirection(railState, level, railPos, null));
+        Direction rising = getRising(rail.getRailShape(railState, level, railPos, null));
         if (rising == null) {
             return List.of();
         }

@@ -250,12 +250,12 @@ public abstract class BlockCoverable extends Block implements ICoverableBlock, S
      * Burns like wood (1.12.2: encouragement 5, flammability 20).
      */
     @Override
-    public int getFlammability(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getBurnOdds(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
         return 20;
     }
 
     @Override
-    public int getFireSpreadSpeed(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getIgniteOdds(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
         return 5;
     }
 

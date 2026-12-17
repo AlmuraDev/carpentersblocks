@@ -387,12 +387,12 @@ public class BlockCarpentersBed extends AbstractBedBlock implements ICoverableBl
     }
 
     @Override
-    public int getFlammability(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getBurnOdds(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
         return 20;
     }
 
     @Override
-    public int getFireSpreadSpeed(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getIgniteOdds(BlockState blockState, BlockGetter level, BlockPos pos, Direction direction) {
         return 5;
     }
 
